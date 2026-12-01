@@ -201,4 +201,22 @@ describe('PersonaService', () => {
     expect(repo.remove).toHaveBeenCalledWith(persona);
     expect(result).toBeUndefined();
   });
+
+  it('C11: lanza ConflictException si falla la actualizacion por identificacion duplicada', async () => {
+    // Arrange
+    const persona = ejemplo();
+    const pgError = Object.assign(
+      new QueryFailedError('UPDATE persona', [], new Error('duplicate key')),
+      { driverError: { code: '23505' } },
+    );
+    repo.findOneBy.mockResolvedValue(persona);
+    repo.save.mockRejectedValue(pgError);
+
+    // Act & Assert
+    await expect(
+      service.update(persona.id_persona, { telefono: '0999999999' }),
+    ).rejects.toThrow(ConflictException);
+    expect(repo.findOneBy).toHaveBeenCalledWith({ id_persona: persona.id_persona });
+    expect(repo.save).toHaveBeenCalledWith({ ...persona, telefono: '0999999999' });
+  });
 });
