@@ -26,8 +26,8 @@ jobs:
         run: npm ci
       - name: Analisis estatico con ESLint
         run: npm run lint
-      - name: Pruebas unitarias y cobertura de PersonaService
-        run:  npm test -- --runInBand --runTestsByPath src/persona/persona.integration.spec.ts
+      - name: Pruebas unitarias de PersonaService
+        run: npm run test:unit
       - name: Compilar backend NestJS
         run: npm run build
       - name: Guardar reporte de cobertura
@@ -58,7 +58,7 @@ jobs:
           POSTGRES_DB: biblioteca_test_db
 
         ports:
-          - 5436:5432
+          - 5435:5432
 
         options: >-
           --health-cmd "pg_isready -U biblioteca_test -d biblioteca_test_db"
