@@ -30,7 +30,7 @@ export class PersonaService {
 
   async findOne(id: string): Promise<Persona> {
     const persona = await this.personas.findOneBy({ id_persona: id });
-    if (!persona) throw new NotFoundException(`No existe la persona ${id}`);
+    //if (!persona) throw new NotFoundException(`No existe la persona ${id}`);
     return persona;
   }
 
