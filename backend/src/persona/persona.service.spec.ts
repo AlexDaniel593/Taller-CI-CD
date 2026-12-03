@@ -15,7 +15,9 @@ describe('PersonaService', () => {
     create: jest.Mock<(dto: CreatePersonaDto) => Persona>;
     save: jest.Mock<(persona: Persona) => Promise<Persona>>;
     find: jest.Mock<(options?: unknown) => Promise<Persona[]>>;
-    findOneBy: jest.Mock<(where: { id_persona: string }) => Promise<Persona | null>>;
+    findOneBy: jest.Mock<
+      (where: { id_persona: string }) => Promise<Persona | null>
+    >;
     remove: jest.Mock<(persona: Persona) => Promise<Persona>>;
   };
 
@@ -83,7 +85,11 @@ describe('PersonaService', () => {
       correo: persona.correo,
     };
     const pgError = Object.assign(
-      new QueryFailedError('INSERT INTO persona', [], new Error('duplicate key')),
+      new QueryFailedError(
+        'INSERT INTO persona',
+        [],
+        new Error('duplicate key'),
+      ),
       { driverError: { code: '23505' } },
     );
     repo.create.mockReturnValue(persona);
@@ -141,7 +147,9 @@ describe('PersonaService', () => {
     repo.findOneBy.mockResolvedValue(null);
 
     // Act & Assert
-    await expect(service.findOne(idInexistente)).rejects.toThrow(NotFoundException);
+    await expect(service.findOne(idInexistente)).rejects.toThrow(
+      NotFoundException,
+    );
     expect(repo.findOneBy).toHaveBeenCalledWith({ id_persona: idInexistente });
   });
 
@@ -154,7 +162,9 @@ describe('PersonaService', () => {
     const result = await service.findOne(persona.id_persona);
 
     // Assert
-    expect(repo.findOneBy).toHaveBeenCalledWith({ id_persona: persona.id_persona });
+    expect(repo.findOneBy).toHaveBeenCalledWith({
+      id_persona: persona.id_persona,
+    });
     expect(result).toEqual(persona);
   });
 
@@ -170,7 +180,9 @@ describe('PersonaService', () => {
     const result = await service.update(persona.id_persona, dto);
 
     // Assert
-    expect(repo.findOneBy).toHaveBeenCalledWith({ id_persona: persona.id_persona });
+    expect(repo.findOneBy).toHaveBeenCalledWith({
+      id_persona: persona.id_persona,
+    });
     expect(repo.save).toHaveBeenCalledWith(personaActualizada);
     expect(result.telefono).toBe('0999999999');
   });
@@ -181,9 +193,9 @@ describe('PersonaService', () => {
     repo.findOneBy.mockResolvedValue(null);
 
     // Act & Assert
-    await expect(service.update(idInexistente, { telefono: '0999999999' })).rejects.toThrow(
-      NotFoundException,
-    );
+    await expect(
+      service.update(idInexistente, { telefono: '0999999999' }),
+    ).rejects.toThrow(NotFoundException);
     expect(repo.save).not.toHaveBeenCalled();
   });
 
@@ -197,7 +209,9 @@ describe('PersonaService', () => {
     const result = await service.remove(persona.id_persona);
 
     // Assert
-    expect(repo.findOneBy).toHaveBeenCalledWith({ id_persona: persona.id_persona });
+    expect(repo.findOneBy).toHaveBeenCalledWith({
+      id_persona: persona.id_persona,
+    });
     expect(repo.remove).toHaveBeenCalledWith(persona);
     expect(result).toBeUndefined();
   });
@@ -216,7 +230,12 @@ describe('PersonaService', () => {
     await expect(
       service.update(persona.id_persona, { telefono: '0999999999' }),
     ).rejects.toThrow(ConflictException);
-    expect(repo.findOneBy).toHaveBeenCalledWith({ id_persona: persona.id_persona });
-    expect(repo.save).toHaveBeenCalledWith({ ...persona, telefono: '0999999999' });
+    expect(repo.findOneBy).toHaveBeenCalledWith({
+      id_persona: persona.id_persona,
+    });
+    expect(repo.save).toHaveBeenCalledWith({
+      ...persona,
+      telefono: '0999999999',
+    });
   });
 });

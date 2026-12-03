@@ -1,4 +1,13 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete, ParseUUIDPipe } from '@nestjs/common';
+import {
+  Controller,
+  Get,
+  Post,
+  Body,
+  Patch,
+  Param,
+  Delete,
+  ParseUUIDPipe,
+} from '@nestjs/common';
 import { PersonaService } from './persona.service';
 import { CreatePersonaDto } from './dto/create-persona.dto';
 import { UpdatePersonaDto } from './dto/update-persona.dto';
@@ -23,7 +32,10 @@ export class PersonaController {
   }
 
   @Patch(':id')
-  update(@Param('id', new ParseUUIDPipe()) id: string, @Body() updatePersonaDto: UpdatePersonaDto) {
+  update(
+    @Param('id', new ParseUUIDPipe()) id: string,
+    @Body() updatePersonaDto: UpdatePersonaDto,
+  ) {
     return this.personaService.update(id, updatePersonaDto);
   }
 
