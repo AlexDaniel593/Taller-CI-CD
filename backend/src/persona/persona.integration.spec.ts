@@ -5,6 +5,7 @@ import { Repository } from 'typeorm';
 import { PersonaService } from './persona.service';
 import { Persona } from './entities/persona.entity';
 import { CreatePersonaDto } from './dto/create-persona.dto';
+import { ConflictException } from '@nestjs/common/exceptions/index.js';
 
 describe('PersonaService - Integracion', () => {
   let modulo: TestingModule;
@@ -88,13 +89,7 @@ describe('PersonaService - Integracion', () => {
       correo: 'maria@example.com',
     };
 
-    await expect(
-      service.create(duplicado),
-    ).rejects.toMatchObject({
-      driverError: {
-        code: '23505',
-      },
-    });
+    await expect(service.create(duplicado)).rejects.toThrow(ConflictException);
 
     expect(await repo.count()).toBe(1);
   });
