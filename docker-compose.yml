@@ -11,6 +11,14 @@ services:
       - "5434:5432"
     volumes:
       - biblioteca_pgdata:/var/lib/postgresql/data
+  
+  mailpit:
+    image: mailpit/mailpit:latest
+    container_name: biblioteca-mailpit
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8025:8025"
+      - "127.0.0.1:1025:1025"
 
 volumes:
   biblioteca_pgdata:
