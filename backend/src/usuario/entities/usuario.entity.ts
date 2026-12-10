@@ -32,6 +32,10 @@ export class Usuario {
   })
   fecha_creacion: Date;
 
+  // Columna añadida por database/02_auth.sql (Laboratorio 04).
+  @Column({ type: 'boolean', name: 'correo_verificado', default: false })
+  correo_verificado: boolean;
+
   @OneToOne(() => Persona)
   @JoinColumn({ name: 'id_persona' })
   persona?: Persona;
