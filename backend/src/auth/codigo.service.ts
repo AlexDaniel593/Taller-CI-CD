@@ -11,7 +11,7 @@ export class CodigoService {
     }
 
     resumen(codigo: string): string {
-       return createHmac('sha256', this.configService.getOrThrow<string>('OPT_PEPPER')).update(codigo).digest('hex');
+       return createHmac('sha256', this.configService.getOrThrow<string>('OTP_PEPPER')).update(codigo).digest('hex');
     }
 
     coincide(codigo: string, resumen: string): boolean {
