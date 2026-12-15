@@ -102,11 +102,14 @@ describe('Lab04: integración + HTTP + PostgreSQL de pruebas', () => {
   it('I07 sin token HTTP 401 y lector sin rol admin HTTP 403', async () => {
     await request(app.getHttpServer()).get('/auth/perfil').expect(401);
     await request(app.getHttpServer()).get('/persona').expect(401);
+    await request(app.getHttpServer()).get('/rol').expect(401);
     await request(app.getHttpServer()).get('/auth/perfil')
       .set('Authorization', `Bearer ${accessToken}`).expect(200);
     await request(app.getHttpServer()).get('/auth/admin/usuarios')
       .set('Authorization', `Bearer ${accessToken}`).expect(403);
     await request(app.getHttpServer()).get('/persona')
+      .set('Authorization', `Bearer ${accessToken}`).expect(403);
+    await request(app.getHttpServer()).get('/rol')
       .set('Authorization', `Bearer ${accessToken}`).expect(403);
   });
 
@@ -118,6 +121,8 @@ describe('Lab04: integración + HTTP + PostgreSQL de pruebas', () => {
     await request(app.getHttpServer()).get('/auth/admin/usuarios')
       .set('Authorization', `Bearer ${accessToken}`).expect(200);
     await request(app.getHttpServer()).get('/persona')
+      .set('Authorization', `Bearer ${accessToken}`).expect(200);
+    await request(app.getHttpServer()).get('/rol')
       .set('Authorization', `Bearer ${accessToken}`).expect(200);
   });
 });
