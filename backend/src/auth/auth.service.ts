@@ -12,6 +12,7 @@ import { VerificarDto } from './dto/verificar.dto';
 import { LoginDto } from './dto/login.dto';
 import { CodigoService } from './codigo.service';
 import { MailService } from './mail.service';
+import { UsuarioListado } from './dto/usuario-listado.dto';
 
 @Injectable()
 export class AuthService {
@@ -146,7 +147,7 @@ export class AuthService {
     return { access_token, token_type: 'Bearer', expires_in: '30m'};
   }
 
-  async listarUsuarios() {
+  async listarUsuarios(): Promise<UsuarioListado[]> {
     // No devolver nunca password_hash ni códigos de verificación.
     return this.db.query(`SELECT u.id_usuario, u.username, u.correo_verificado,
       p.nombres, p.apellidos
